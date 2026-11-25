@@ -4,13 +4,15 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
 // Compile in memory using the existing TypeScript dependency, without adding a test runner.
 function loadTypeScript(relativePath, imports = {}) {
   const filename = path.resolve(import.meta.dirname, '..', relativePath);
   const code = ts.transpileModule(readFileSync(filename, 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017 },
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017, jsx: ts.JsxEmit.ReactJSX },
     fileName: filename,
   }).outputText;
   const compiledModule = { exports: {} };
@@ -93,6 +95,33 @@ test('global sliders require integers 1–10; only stress is reversed in the mea
     const answers = data.sixASelfAssessmentSchema.parse({ stress, felicita });
     assert.equal(engine.calculateSelfAssessmentAverage(answers, data.sixASelfAssessmentItems), expected);
   }
+});
+
+test('profile displays all lowest-scoring areas and keeps stored labels readable', () => {
+  const { default: SixAProfile } = loadTypeScript('src/components/wizard/SixAProfile.tsx', {
+    'next/dynamic': { default: () => () => null },
+    '@/data/six-a': data,
+  });
+  const areas = engine.calculateSixAScores(answersFor('B', 'C'));
+  areas[2].label = 'Atteggiamento Mentale (Emozioni e Stress)';
+  areas[3].label = 'Attività Mentale (Focus e Igiene Digitale)';
+  areas[2].raw = 2;
+  areas[3].raw = 2;
+  const render = () => renderToStaticMarkup(createElement(SixAProfile, {
+    areas,
+    selfAssessmentAverage: 7.5,
+    selfAssessmentAnswers: { stress: 4, felicita: 8 },
+  })).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+
+  const tied = render();
+  assert.match(tied, /Le aree su cui vale la pena portare più attenzione sono: Atteggiamento Mentale, Attività Mentale\./);
+  assert.match(tied, /Indicatore sintetico di percezione attuale: 7\.5 \/ 10/);
+  assert.doesNotMatch(tied, /Emozioni e Stress|Focus e Igiene Digitale|non emerge una priorità relativa/);
+
+  for (const area of areas) area.raw = 2;
+  const allEqual = render();
+  assert.match(allEqual, /Le sei aree hanno lo stesso punteggio: non emerge una priorità relativa\./);
+  assert.match(allEqual, /Alimentazione, Attività Fisica, Atteggiamento Mentale, Attività Mentale, Ambiente, Affettività e Relazioni/);
 });
 
 test('legacy scoring is unchanged', () => {

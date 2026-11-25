@@ -4,6 +4,10 @@ import dynamic from 'next/dynamic';
 import type { calculateSixAScores } from '@/lib/scoring/engine';
 import { sixASelfAssessmentItems } from '@/data/six-a';
 
+function areaLabel(label: string) {
+  return label.split(' (')[0];
+}
+
 const ProfileChart = dynamic(
   () => import('recharts').then(({ ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Text }) => {
     return function Chart({ areas }: { areas: ReturnType<typeof calculateSixAScores> }) {
@@ -15,7 +19,7 @@ const ProfileChart = dynamic(
               dataKey="label"
               tick={({ x, y, textAnchor, payload }) => (
                 <Text x={x} y={y} textAnchor={textAnchor} width={80} fontSize={10} verticalAnchor="middle">
-                  {payload.value.split(' (')[0]}
+                  {areaLabel(payload.value)}
                 </Text>
               )}
             />
@@ -53,7 +57,7 @@ export default function SixAProfile({ areas, selfAssessmentAverage, selfAssessme
         <dl className="space-y-3 text-sm">
           {areas.map((area) => (
             <div key={area.id} className="flex justify-between gap-4 border-b border-gray-100 pb-2">
-              <dt className="text-brand-charcoal">{area.label}</dt>
+              <dt className="text-brand-charcoal">{areaLabel(area.label)}</dt>
               <dd className="font-semibold text-brand-purple whitespace-nowrap">{area.raw} / 8</dd>
             </div>
           ))}
@@ -70,19 +74,19 @@ export default function SixAProfile({ areas, selfAssessmentAverage, selfAssessme
           ))}
         </dl>
         <p className="text-sm text-brand-gray-medium mt-4">
-          Media di benessere percepito: <strong>{selfAssessmentAverage} / 10</strong> (stress invertito).
-          Questi valori sono separati dalle sei aree del metodo.
+          Indicatore sintetico di percezione attuale: <strong>{selfAssessmentAverage} / 10</strong> (calcolato invertendo il livello di stress percepito).
+          Valore separato dai punteggi delle sei aree del metodo.
         </p>
       </section>
       <section className="bg-background rounded-xl border border-brand-gray-light/30 p-6">
         <h2 className="text-lg font-semibold text-brand-dark mb-2">Da dove ripartire</h2>
         <p className="text-sm text-brand-gray-medium">
-          {priorities.length === areas.length
-            ? 'Le sei aree hanno lo stesso punteggio: non emerge una priorità relativa. Questo non implica necessariamente un livello elevato di benessere.'
-            : `Le aree con il punteggio più basso sono: ${priorities.map((area) => area.label).join(', ')}. Possono essere un punto di partenza per un approfondimento personalizzato.`}
+          Le aree su cui vale la pena portare più attenzione sono: {priorities.map((area) => areaLabel(area.label)).join(', ')}.
+          Sono un punto di partenza concreto per riordinare tempo, ritmi e abitudini quotidiane, senza stravolgere tutto in una volta.
+          {priorities.length === areas.length && ' Le sei aree hanno lo stesso punteggio: non emerge una priorità relativa.'}
         </p>
         <p className="text-xs text-brand-gray-medium mt-3">
-          I risultati sono orientativi, non costituiscono una diagnosi e non utilizzano soglie cliniche.
+          I risultati hanno valore orientativo e riguardano le abitudini quotidiane: non costituiscono una diagnosi né una valutazione clinica.
         </p>
       </section>
     </div>

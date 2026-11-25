@@ -68,14 +68,14 @@ Dopo il login, la Dott.ssa Loprieno accede alla dashboard dove:
 ## Il Test delle 6A
 
 Il questionario pubblico riproduce le 14 domande del documento **Test delle 6A**.
-Si risponde d'impulso pensando alla routine delle ultime settimane.
+Si risponde con sincerità pensando alle proprie abitudini reali delle ultime settimane, senza giudicarsi.
 
 | Area | Domande |
 |---|---|
 | Alimentazione | 1–2 |
 | Attività Fisica | 3–4 |
-| Atteggiamento Mentale (Emozioni e Stress) | 5–6 |
-| Attività Mentale (Focus e Igiene Digitale) | 7–8 |
+| Atteggiamento Mentale | 5–6 |
+| Attività Mentale | 7–8 |
 | Ambiente | 9–10 |
 | Affettività e Relazioni | 11–12 |
 

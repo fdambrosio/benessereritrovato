@@ -57,7 +57,7 @@ export default function ConsensoPage() {
             className="mt-1 w-4 h-4 rounded border-brand-gray-light text-brand-purple focus:ring-brand-purple accent-brand-purple"
           />
           <span className="text-sm text-brand-charcoal">
-            Comprendo che questa consulenza non ha finalità terapeutiche di tipo medico o psicologico e che le indicazioni vanno sottoposte alla valutazione del medico curante.
+            Comprendo che il Test delle 6A ha finalità esclusivamente educativa e di accompagnamento sulle abitudini quotidiane e non ha finalità mediche, diagnostiche o psicoterapeutiche.
           </span>
         </label>
       </div>

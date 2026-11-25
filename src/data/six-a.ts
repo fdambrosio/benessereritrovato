@@ -39,15 +39,15 @@ export const sixAAreas: { id: string; label: string; questions: QuestionConfig[]
   },
   {
     id: 'atteggiamento-mentale',
-    label: 'Atteggiamento Mentale (Emozioni e Stress)',
+    label: 'Atteggiamento Mentale',
     questions: [
       { id: 5, text: 'La mia mente è spesso affollata da pensieri continui, preoccupazioni lavorative o autocritica che fatico a spegnere.', scoring: 'inverse' },
-      { id: 6, text: 'Ho strumenti pratici e momenti di pausa efficaci per ritrovare la calma nei momenti di sovraccarico emotivo.', scoring: 'descending' },
+      { id: 6, text: 'Ho strumenti pratici e momenti di pausa efficaci per ritrovare la calma nei momenti di maggiore pressione o stanchezza.', scoring: 'descending' },
     ],
   },
   {
     id: 'attivita-mentale',
-    label: 'Attività Mentale (Focus e Igiene Digitale)',
+    label: 'Attività Mentale',
     questions: [
       { id: 7, text: 'Mi ritrovo spesso a consumare tempo ed energia in modo passivo (es. scrolling compulsivo, distrazioni digitali) invece di nutrire la mente con stimoli di valore.', scoring: 'inverse' },
       { id: 8, text: 'Riesco a proteggere il mio tempo di attenzione profonda e a dedicare spazio ad attività che mantengono la mente lucida e allenata.', scoring: 'descending' },

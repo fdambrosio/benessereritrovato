@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useSyncExternalStore } from 'react';
 import { useWizard } from '@/context/WizardContext';
 import { WIZARD_STEPS } from '@/types/wizard';
 import { locusOfControlTest } from '@/data/tests/locus-of-control';
@@ -10,6 +10,7 @@ import { leadershipTest } from '@/data/tests/leadership';
 import dynamic from 'next/dynamic';
 import type { ScoreInterpretation } from '@/types/test';
 import SixAProfile from '@/components/wizard/SixAProfile';
+import SiteFooter from '@/components/SiteFooter';
 import type { submitSixAConsultation } from '../actions';
 
 const ResponsiveContainer = dynamic(
@@ -57,6 +58,21 @@ interface SubmissionResult {
   emailSent: boolean;
 }
 
+type StoredResult = SubmissionResult | Awaited<ReturnType<typeof submitSixAConsultation>>;
+
+function subscribeToSubmissionResult(onStoreChange: () => void) {
+  window.addEventListener('storage', onStoreChange);
+  return () => window.removeEventListener('storage', onStoreChange);
+}
+
+function getSubmissionResultSnapshot() {
+  try {
+    return window.sessionStorage.getItem('submission-result');
+  } catch {
+    return null;
+  }
+}
+
 function normalizeToPercent(score: number, range: { min: number; max: number }): number {
   return Math.round(((score - range.min) / (range.max - range.min)) * 100);
 }
@@ -72,23 +88,24 @@ function getBorderColor(interpretation: ScoreInterpretation, interpretations: Sc
 
 export default function RisultatiPage() {
   const { state, setCurrentStep } = useWizard();
-  const [result, setResult] = useState<SubmissionResult | Awaited<ReturnType<typeof submitSixAConsultation>> | null>(null);
+  const storedResult = useSyncExternalStore(
+    subscribeToSubmissionResult,
+    getSubmissionResultSnapshot,
+    () => null,
+  );
+  const result = useMemo<StoredResult | null>(() => {
+    if (!storedResult) return null;
+    try {
+      return JSON.parse(storedResult) as StoredResult;
+    } catch {
+      return null;
+    }
+  }, [storedResult]);
   const [chartReady, setChartReady] = useState(false);
 
   useEffect(() => {
     setCurrentStep(3);
   }, [setCurrentStep]);
-
-  useEffect(() => {
-    try {
-      const stored = sessionStorage.getItem('submission-result');
-      if (stored) {
-        setResult(JSON.parse(stored));
-      }
-    } catch {
-      // Ignore
-    }
-  }, []);
 
   useEffect(() => {
     // Delay chart render to allow dynamic imports to load
@@ -130,20 +147,17 @@ export default function RisultatiPage() {
           </h1>
           <SixAProfile {...result.scores} />
           <div className="bg-brand-lavender rounded-xl p-6 text-center">
-            <h2 className="text-xl font-semibold text-brand-dark mb-3">Vuoi approfondire questi risultati?</h2>
+            <h2 className="text-xl font-semibold text-brand-dark mb-3">Vuoi leggerli insieme con calma?</h2>
             <a
               href="https://www.ilbenessereritrovato.it/prenota-un-colloquio-conoscitivo-gratuito/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex px-6 py-3 rounded-lg bg-brand-purple text-white hover:bg-brand-purple-dark"
             >
-              Prenota la tua chiamata gratuita
+              Prenota il tuo colloquio conoscitivo gratuito
             </a>
           </div>
-          <p className="text-xs text-brand-gray-medium text-center">
-            Questa consulenza non ha finalità terapeutiche di tipo medico o psicologico.
-            Le indicazioni vanno sottoposte alla valutazione del medico curante.
-          </p>
+          <SiteFooter />
         </div>
       </div>
     );

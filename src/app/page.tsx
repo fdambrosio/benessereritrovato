@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -55,7 +56,7 @@ export default function Home() {
               <span className="text-brand-purple">Scoprilo con il Test delle 6A</span>
             </h1>
             <p className="mt-6 text-lg text-brand-gray-medium max-w-lg mx-auto leading-relaxed">
-              Scopri in 3 minuti dove stai perdendo energia e da quale area ripartire per ritrovare la tua chiarezza e vitalità
+              Stanchezza serale, ritmi sempre di corsa e poco spazio per te? Scopri in 3 minuti da quale delle 6A riordinare le tue abitudini quotidiane.
             </p>
 
             <div className="mt-10">
@@ -63,7 +64,7 @@ export default function Home() {
                 href="/consenso"
                 className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium text-white bg-brand-purple rounded-lg hover:bg-brand-purple-dark transition-colors focus:outline-none focus:ring-2 focus:ring-brand-purple/50"
               >
-                Inizia la consulenza gratuita
+                Inizia il Test delle 6A
               </Link>
             </div>
 
@@ -108,25 +109,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer disclaimer */}
-      <footer className="bg-brand-lavender/50 py-8">
-        <div className="max-w-[645px] mx-auto px-4 text-center">
-          <p className="text-xs text-brand-gray-medium leading-relaxed">
-            Questa consulenza preliminare non ha finalit&agrave; terapeutiche di tipo medico o psicologico.
-            Le indicazioni fornite vanno sottoposte alla valutazione del medico curante.
-          </p>
-          <p className="mt-3 text-xs text-brand-gray-medium">
-            <a href="https://www.ilbenessereritrovato.it/" target="_blank" rel="noopener noreferrer" className="text-brand-purple hover:underline">
-              Il Benessere Ritrovato
-            </a>
-            {' '}&middot; Dott.ssa Roberta Loprieno
-            {' '}&middot;{' '}
-            <a href="/privacy-policy" className="text-brand-purple hover:underline">
-              Privacy Policy
-            </a>
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

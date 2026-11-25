@@ -83,7 +83,7 @@ export default function QuestionarioPage() {
   return (
     <WizardShell
       title="Test delle 6A"
-      subtitle="Rispondi d'impulso pensando alla tua routine delle ultime settimane."
+      subtitle="Rispondi con sincerità pensando alle tue abitudini reali delle ultime settimane, senza giudicarti."
       currentStep={2}
       onBack={handleBack}
       onNext={handleSubmit}
