@@ -2,6 +2,8 @@ import { AnswerValue } from './test';
 
 export interface PersonalData {
   nome: string;
+  telefono?: string;
+  email?: string;
 }
 
 export interface LifestyleData {

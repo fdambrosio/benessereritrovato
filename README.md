@@ -41,7 +41,7 @@ L'utente completa una consulenza in **4 semplici passaggi**:
 
 ```
 Step 1 — Consenso          Accetta informativa GDPR e disclaimer medico
-Step 2 — Dati personali    Nome
+Step 2 — Dati personali    Nome e almeno un recapito (telefono o email)
 Step 3 — Questionario      14 domande: 12 a risposta multipla + 2 slider
 Step 4 — Risultati         Profilo di benessere con radar chart + CTA prenotazione
 ```
@@ -51,6 +51,7 @@ Al termine, l'applicazione:
 - mostra all'utente un profilo visivo (radar chart)
 - salva la consulenza nel database
 - invia una notifica email alla Dott.ssa Loprieno
+- rende disponibili i recapiti per un primo contatto gratuito dopo l'invio
 - invita l'utente a prenotare una consulenza approfondita
 
 ### Flusso amministratore
@@ -58,7 +59,7 @@ Al termine, l'applicazione:
 Dopo il login, la Dott.ssa Loprieno accede alla dashboard dove:
 - vede tutte le consulenze ricevute (ordinate per data)
 - distingue le consulenze lite (badge arancio) da quelle complete (badge verde)
-- legge l'indirizzo email del paziente con un click
+- consulta email e/o telefono nel dettaglio della consulenza
 - apre il dettaglio completo di ogni consulenza
 - aggiunge note private visibili solo a lei
 - **completa il questionario** per un paziente che ha fatto la versione lite
@@ -128,6 +129,8 @@ npx prisma generate
 Lo schema e le migrazioni usano PostgreSQL, non SQLite.
 La notifica email del nuovo test contiene solo il link all'area riservata,
 senza nome, risposte o punteggi.
+Anche per i nuovi invii del questionario precedente i recapiti restano nel
+dettaglio riservato e non vengono aggiunti alla notifica email.
 
 Verifica locale di domande, polarità, punteggi e validazione:
 
@@ -285,7 +288,9 @@ Il login admin (`/admin/login`) applica un rate limiter in-memory che blocca l'I
 ### Validazione input con Zod
 
 La server action `submitSixAConsultation` valida tutti i dati in ingresso con Zod:
-- Dati personali: nome (1-100 caratteri)
+- Dati personali: nome (1-100 caratteri) e almeno un recapito tra email e telefono;
+  ogni recapito inserito deve avere un formato valido. La verifica non conferma
+  l'effettiva disponibilità del recapito.
 - Risposte test: valori `A`, `B`, `C`, `D`
 - Slider autovalutazione: numeri interi da 1 a 10
 

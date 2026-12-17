@@ -11,13 +11,14 @@ import { leadershipTest } from '@/data/tests/leadership';
 import { selfAssessmentItems } from '@/data/self-assessment';
 import { liteSelfAssessmentItems } from '@/data/lite-questions';
 import { sendAdminNotification, sendSixAAdminNotification } from '@/lib/email/send';
+import { personalDataSchema } from '@/lib/personal-data';
 import type { AnswerValue } from '@/types/test';
 import type { PersonalData, LifestyleData } from '@/types/wizard';
 
 const answerValueSchema = z.enum(['A', 'B', 'C', 'D']);
 
 const sixASubmitSchema = z.strictObject({
-  personalData: z.strictObject({ nome: z.string().trim().min(1).max(100) }),
+  personalData: personalDataSchema,
   sixAAnswers: sixAAnswersSchema,
   selfAssessmentAnswers: sixASelfAssessmentSchema,
 });
@@ -33,6 +34,8 @@ export async function submitSixAConsultation(data: z.input<typeof sixASubmitSche
   const submission = await prisma.submission.create({
     data: {
       nome: personalData.nome,
+      telefono: personalData.telefono,
+      email: personalData.email,
       sixAAnswers: JSON.stringify(sixAAnswers),
       selfAssessmentAnswers: JSON.stringify(selfAssessmentAnswers),
       selfAssessmentAverage,
@@ -63,9 +66,7 @@ export async function submitSixAConsultation(data: z.input<typeof sixASubmitSche
 }
 
 const submitDataSchema = z.object({
-  personalData: z.object({
-    nome: z.string().trim().min(1).max(100),
-  }),
+  personalData: personalDataSchema,
   locusAnswers: z.record(z.string(), answerValueSchema),
   eventiSaluteAnswers: z.record(z.string(), answerValueSchema),
   medicineAlternativeAnswers: z.record(z.string(), answerValueSchema),
@@ -123,6 +124,8 @@ export async function submitConsultation(data: SubmitData) {
   const submission = await prisma.submission.create({
     data: {
       nome: parsed.data.personalData.nome,
+      telefono: parsed.data.personalData.telefono,
+      email: parsed.data.personalData.email,
 
       locusAnswers: JSON.stringify(data.locusAnswers),
       eventiSaluteAnswers: JSON.stringify(data.eventiSaluteAnswers),
@@ -156,6 +159,8 @@ export async function submitConsultation(data: SubmitData) {
     await sendAdminNotification({
       submission: {
         ...submission,
+        telefono: null,
+        email: null,
         locusNormalized: locusNorm,
         eventiSaluteNormalized: eventiNorm,
         medicineAlternativeNormalized: medicineNorm,

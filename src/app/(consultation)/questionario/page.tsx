@@ -9,6 +9,7 @@ import { useWizard } from '@/context/WizardContext';
 import { WIZARD_STEPS } from '@/types/wizard';
 import { sixAAreas, sixAOptions, sixASelfAssessmentItems, sixAAnswerSchema, sixAAnswersSchema, sixASelfAssessmentSchema } from '@/data/six-a';
 import { submitSixAConsultation } from '../actions';
+import { personalDataSchema } from '@/lib/personal-data';
 import type { AnswerValue } from '@/types/test';
 
 export default function QuestionarioPage() {
@@ -50,8 +51,9 @@ export default function QuestionarioPage() {
   const handleSubmit = async () => {
     setAttempted(true);
     if (!isComplete) return;
-    if (!state.personalData) {
-      router.push(WIZARD_STEPS[1].path);
+    const personalData = personalDataSchema.safeParse(state.personalData);
+    if (!personalData.success) {
+      router.push(`${WIZARD_STEPS[1].path}?ritorno=questionario`);
       return;
     }
 
@@ -60,7 +62,7 @@ export default function QuestionarioPage() {
 
     try {
       const result = await submitSixAConsultation({
-        personalData: state.personalData,
+        personalData: personalData.data,
         sixAAnswers: sixAAnswersSchema.parse(abcdAnswers),
         selfAssessmentAnswers: sixASelfAssessmentSchema.parse(sliderAnswers),
       });

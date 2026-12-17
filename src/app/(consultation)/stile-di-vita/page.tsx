@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import WizardShell from '@/components/wizard/WizardShell';
 import CheckboxItem from '@/components/ui/CheckboxItem';
 import { useWizard } from '@/context/WizardContext';
-import { FULL_WIZARD_STEPS } from '@/types/wizard';
+import { FULL_WIZARD_STEPS, WIZARD_STEPS } from '@/types/wizard';
+import { personalDataSchema } from '@/lib/personal-data';
 import type { LifestyleData } from '@/types/wizard';
 import { foodHabitItems, lifestyleIndicators } from '@/data/lifestyle';
 import { submitConsultation } from '../actions';
@@ -117,9 +118,14 @@ export default function StileDiVitaPage() {
 
     try {
       setLifestyleData(data);
+      const personalData = personalDataSchema.safeParse(state.personalData);
+      if (!personalData.success) {
+        router.push(`${WIZARD_STEPS[1].path}?ritorno=stile-di-vita`);
+        return;
+      }
 
       const result = await submitConsultation({
-        personalData: state.personalData!,
+        personalData: personalData.data,
         locusAnswers: state.locusAnswers!,
         eventiSaluteAnswers: state.eventiSaluteAnswers!,
         medicineAlternativeAnswers: state.medicineAlternativeAnswers!,

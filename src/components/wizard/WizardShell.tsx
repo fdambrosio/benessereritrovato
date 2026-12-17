@@ -11,6 +11,7 @@ interface WizardShellProps {
   currentStep: number;
   onBack?: () => void;
   onNext?: () => void;
+  nextFormId?: string;
   nextLabel?: string;
   nextDisabled?: boolean;
   isLoading?: boolean;
@@ -18,7 +19,7 @@ interface WizardShellProps {
 }
 
 export default function WizardShell({
-  title, subtitle, currentStep, onBack, onNext,
+  title, subtitle, currentStep, onBack, onNext, nextFormId,
   nextLabel = 'Avanti', nextDisabled, isLoading, children,
 }: WizardShellProps) {
   return (
@@ -46,10 +47,12 @@ export default function WizardShell({
             ) : (
               <div />
             )}
-            {onNext && (
+            {(onNext || nextFormId) && (
               <Button
                 variant="primary"
-                onClick={onNext}
+                type={nextFormId ? 'submit' : 'button'}
+                form={nextFormId}
+                onClick={nextFormId ? undefined : onNext}
                 disabled={nextDisabled}
                 loading={isLoading}
               >

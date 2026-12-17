@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
               <li>Erogazione della consulenza preliminare di benessere psicofisico</li>
               <li>Analisi delle risposte ai questionari di autovalutazione</li>
               <li>Elaborazione e restituzione dei risultati personalizzati</li>
-              <li>Eventuale contatto per approfondimenti sulla consulenza, solo su richiesta dell&apos;utente</li>
+              <li>Primo contatto gratuito dopo l&apos;invio del questionario, utilizzando esclusivamente i recapiti forniti a questo scopo</li>
             </ul>
           </section>
 
@@ -71,6 +71,7 @@ export default function PrivacyPolicyPage() {
             <p>Nell&apos;ambito della consulenza vengono raccolti i seguenti dati:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li><strong>Dati identificativi:</strong> nome</li>
+              <li><strong>Recapiti:</strong> numero di telefono e/o indirizzo email, utilizzati solo per il primo contatto gratuito</li>
               <li><strong>Dati anagrafici:</strong> età, peso, altezza, città di residenza</li>
               <li><strong>Risposte ai questionari:</strong> questionari di autovalutazione su atteggiamento verso la salute, locus of control, medicine alternative, leadership</li>
               <li><strong>Dati sullo stile di vita:</strong> abitudini alimentari, indicatori di stile di vita, dieta giornaliera (nella versione completa)</li>
