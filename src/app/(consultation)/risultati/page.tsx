@@ -147,14 +147,14 @@ export default function RisultatiPage() {
           </h1>
           <SixAProfile {...result.scores} />
           <div className="bg-brand-lavender rounded-xl p-6 text-center">
-            <h2 className="text-xl font-semibold text-brand-dark mb-3">Vuoi leggerli insieme con calma?</h2>
+            <h2 className="text-xl font-semibold text-brand-dark mb-3">Ti ricontatto entro 24-48 ore!</h2>
             <a
-              href="https://www.ilbenessereritrovato.it/prenota-un-colloquio-conoscitivo-gratuito/"
+              href="https://ilbenessereritrovato.it/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex px-6 py-3 rounded-lg bg-brand-purple text-white hover:bg-brand-purple-dark"
             >
-              Prenota il tuo colloquio conoscitivo gratuito
+              Visita il mio sito
             </a>
           </div>
           <SiteFooter />
@@ -322,12 +322,12 @@ export default function RisultatiPage() {
             La Dott.ssa Loprieno ti contatterà personalmente per fissare data e ora della tua chiamata gratuita.
           </p>
           <a
-            href="https://www.ilbenessereritrovato.it/prenota-un-colloquio-conoscitivo-gratuito/"
+            href="https://ilbenessereritrovato.it/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-lg bg-brand-purple text-white hover:bg-brand-purple-dark transition-colors"
           >
-            Prenota la tua chiamata gratuita
+            Visita il mio sito
           </a>
         </div>
 
