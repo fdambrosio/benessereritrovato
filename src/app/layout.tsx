@@ -1,22 +1,9 @@
 import type { Metadata } from 'next';
-import { Platypi, Ysabeau_Office } from 'next/font/google';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import CookieConsent from '@/components/CookieConsent';
+import '@fontsource-variable/platypi/wght.css';
+import '@fontsource-variable/ysabeau-office/wght.css';
 import './globals.css';
-
-const platypi = Platypi({
-  subsets: ['latin'],
-  variable: '--font-platypi',
-  weight: ['300', '400', '500', '600', '700', '800'],
-  display: 'swap',
-});
-
-const ysabeau = Ysabeau_Office({
-  subsets: ['latin'],
-  variable: '--font-ysabeau',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.ilbenessereritrovato.it'),
@@ -50,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it">
-      <body className={`${platypi.variable} ${ysabeau.variable} antialiased`}>
+      <body className="antialiased">
         <GoogleAnalytics />
         {children}
         <CookieConsent />

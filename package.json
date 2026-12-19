@@ -10,6 +10,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/platypi": "^5.3.1",
+    "@fontsource-variable/ysabeau-office": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@prisma/client": "^6.19.2",
     "bcryptjs": "^3.0.3",

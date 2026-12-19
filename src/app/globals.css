@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+:root {
+  --font-platypi: "Platypi Variable";
+  --font-ysabeau: "Ysabeau Office Variable";
+}
+
 @theme inline {
   --color-brand-purple: #7516e3;
   --color-brand-purple-dark: #650DD4;
